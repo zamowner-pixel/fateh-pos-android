@@ -1,0 +1,36 @@
+FATEH POS — CARA BUILD APK (Android Studio, Windows)
+====================================================
+
+1. ISI KUNCI SUPABASE (sekali sahaja)
+   Buka fail:  app\src\main\assets\www\config.js
+   Isi url dan anonKey (sama macam config.js untuk GitHub). Simpan.
+   Kalau dibiarkan kosong, APK jalan dalam MOD DEMO (ADMIN / 123456).
+
+2. BUKA PROJEK
+   Android Studio -> File -> Open -> pilih folder "FatehPOS-Android" -> OK
+   Kalau ditanya "Trust project?" -> Trust Project.
+   Tunggu "Gradle sync" siap di bawah (kali pertama boleh ambil 3-10 minit,
+   perlu internet untuk muat turun komponen Android).
+
+3. BUILD APK
+   Menu atas: Build -> Build App Bundle(s) / APK(s) -> Build APK(s)
+   Bila siap, tekan "locate" di notifikasi kanan bawah.
+   Fail APK ada di:  app\build\outputs\apk\debug\app-debug.apk
+
+4. PASANG DI PHONE
+   Hantar app-debug.apk ke phone (WhatsApp / Telegram / kabel USB).
+   Buka fail -> benarkan "Install unknown apps" -> Install.
+
+5. KEMAS KINI APP KEMUDIAN
+   Ganti fail dalam app\src\main\assets\www\ dengan versi baru,
+   naikkan versionCode dalam app\build.gradle.kts (1 -> 2 -> 3),
+   Build APK semula, install atas APK lama (data tidak hilang).
+
+APK UNTUK PLAY STORE (pilihan)
+   Build -> Generate Signed App Bundle or APK -> Android App Bundle
+   -> Create new key store (SIMPAN fail .jks dan password!) -> release.
+
+Masalah biasa:
+ - "SDK location not found": Android Studio -> File -> Project Structure ->
+   SDK Location -> pilih Android SDK (biasanya C:\Users\NAMA\AppData\Local\Android\Sdk).
+ - Sync gagal sebab versi: tekan "Upgrade" / "Sync Now" yang dicadangkan Android Studio.
