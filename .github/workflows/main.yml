@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FatehPOS-Android
     steps:
       - name: Ambil kod
         uses: actions/checkout@v4
@@ -21,11 +24,22 @@ jobs:
       - name: Sediakan Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Kunci tandatangan tetap (supaya APK baru boleh install atas yang lama)
+        run: |
+          mkdir -p ~/.android
+          echo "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" | base64 -d > ~/.android/debug.keystore
+          cp ~/.android/debug.keystore app/fateh-debug.keystore
+
+      - name: Betulkan URL Supabase (buang /rest/v1/ di hujung)
+        run: |
+          sed -i -E 's#(supabase\.co)/(rest|auth)/v1/?"#\1"#' app/src/main/assets/www/config.js
+          grep -n 'url:' app/src/main/assets/www/config.js
+
       - name: Build APK
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          mv app/build/outputs/apk/debug/app-debug.apk "Fateh-POS-v${{ github.run_number }}.apk"
+          mv app/build/outputs/apk/debug/app-debug.apk "../Fateh-POS-v${{ github.run_number }}.apk"
 
       - name: Simpan APK untuk dimuat turun
         uses: actions/upload-artifact@v4
