@@ -1,0 +1,41 @@
+FATEH POS — BUILD APK GUNA GITHUB (tanpa Android Studio)
+========================================================
+
+1. ISI KUNCI SUPABASE
+   Buka:  app\src\main\assets\www\config.js
+   Isi url dan anonKey dari Supabase (Project Settings -> API Keys). Simpan.
+   (Kosong = mod demo: ADMIN / 123456)
+
+2. BUAT REPO BARU DI GITHUB
+   github.com -> + -> New repository
+   Nama: fateh-pos-android   ·   pilih PRIVATE   ·   Create repository
+
+3. UPLOAD SEMUA FAIL
+   Tekan "uploading an existing file".
+   Buka folder FatehPOS-Android, pilih SEMUA isi di dalamnya
+   (.github, app, gradle, build.gradle.kts, settings.gradle.kts,
+   gradle.properties, gradlew, gradlew.bat, .gitignore)
+   -> seret ke halaman GitHub -> tunggu semua siap -> Commit changes.
+   PENTING: folder ".github" mesti ikut sekali.
+
+4. TUNGGU GITHUB BUILD (±5 minit)
+   Tab "Actions" -> nampak "Build APK" berpusing (kuning).
+   Bila jadi ✅ hijau -> tekan nama build itu.
+
+5. MUAT TURUN APK
+   Scroll ke bawah ke "Artifacts" -> tekan "Fateh-POS-APK-v1".
+   Dapat fail zip -> extract -> Fateh-POS-v1.apk
+
+6. PASANG DI PHONE ANDROID
+   Hantar APK ke phone (WhatsApp / Telegram / Google Drive).
+   Buka -> benarkan "Install unknown apps" -> Install.
+
+KEMAS KINI APP KEMUDIAN
+   Upload fail yang diubah ke repo yang sama -> GitHub build APK baru sendiri
+   (v2, v3 ...) -> install atas APK lama. Data tidak hilang.
+
+KALAU BUILD GAGAL (❌ merah)
+   Tekan build itu -> tekan langkah yang merah -> screenshot -> hantar kepada Claude.
+
+Fail "app/fateh-debug.keystore" ialah kunci tandatangan APK. Jangan padam —
+tanpa fail yang sama, APK baru tak boleh install atas APK lama.
