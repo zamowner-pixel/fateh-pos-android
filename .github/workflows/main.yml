@@ -1,0 +1,34 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kod
+        uses: actions/checkout@v4
+
+      - name: Pasang Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Sediakan Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mv app/build/outputs/apk/debug/app-debug.apk "Fateh-POS-v${{ github.run_number }}.apk"
+
+      - name: Simpan APK untuk dimuat turun
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fateh-POS-APK-v${{ github.run_number }}
+          path: Fateh-POS-v${{ github.run_number }}.apk
